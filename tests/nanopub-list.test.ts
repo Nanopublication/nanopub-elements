@@ -329,7 +329,7 @@ describe('nanopub-list', () => {
     });
   });
 
-  describe('grouping rows', () => {
+  describe('merging rows', () => {
     const ROWS: QueryRow[] = [
       { np: 'https://w3id.org/np/RA1', label: 'First', person: 'https://orcid.org/1' },
       { np: 'https://w3id.org/np/RA1', label: 'First', person: 'https://orcid.org/2' },
@@ -340,30 +340,43 @@ describe('nanopub-list', () => {
     it('renders one item per nanopub with all its values', async () => {
       respondWithRows(ROWS);
 
-      const list = await mountList('group-by="np"', TEMPLATE);
+      const list = await mountList('merge-by="np"', TEMPLATE);
 
       expect(textOf(list, 'li > span')).toEqual(['First', 'Second']);
       expect(textOf(list, 'li:first-child a')).toEqual(['https://orcid.org/1', 'https://orcid.org/2']);
     });
 
-    it('applies limit to grouped items', async () => {
+    it('applies limit to merged items', async () => {
       respondWithRows(ROWS);
 
-      const list = await mountList('group-by="np" limit="1"', TEMPLATE);
+      const list = await mountList('merge-by="np" limit="1"', TEMPLATE);
 
       expect(list.querySelectorAll('li')).toHaveLength(1);
       expect(textOf(list, 'li a')).toEqual(['https://orcid.org/1', 'https://orcid.org/2']);
     });
 
+    it('keeps the first title, date and link when they differ within a group', async () => {
+      respondWithRows([
+        { np: 'https://w3id.org/np/RA1', label: 'First', date: '2024-01-01', link: 'https://a.org/1' },
+        { np: 'https://w3id.org/np/RA1', label: 'Other', date: '2023-01-01', link: 'https://a.org/2' },
+      ]);
+
+      const list = await mountList('merge-by="np" date-field="date" link-field="link" group-by-year');
+
+      expect(textOf(list, 'h3')).toEqual(['2024']);
+      expect(textOf(list, 'li span')).toEqual(['First']);
+      expect(list.querySelector('li a')!.getAttribute('href')).toBe('https://a.org/1');
+    });
+
     it('keeps rows without the field as separate items', async () => {
       respondWithRows([{ label: 'A' }, { label: 'B' }]);
 
-      const list = await mountList('group-by="np"', TEMPLATE);
+      const list = await mountList('merge-by="np"', TEMPLATE);
 
       expect(textOf(list, 'li > span')).toEqual(['A', 'B']);
     });
 
-    it('renders every row when group-by is not set', async () => {
+    it('renders every row when merge-by is not set', async () => {
       respondWithRows(ROWS);
 
       const list = await mountList('', TEMPLATE);

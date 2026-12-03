@@ -4,7 +4,8 @@ import { resolveEndpoints } from './endpoints.js';
 import { applyBindings, type Row } from './bindings.js';
 
 // Merges rows sharing a key value, keeping each field's distinct values newline-separated for data-bind-each.
-function groupRows(rows: Row[], key: string): Row[] {
+// Fields in `single` (title, date, link) keep their first value so sorting, year headings and links stay valid.
+function mergeRows(rows: Row[], key: string, single: Set<string>): Row[] {
   const groups = new Map<string, Map<string, Set<string>>>();
   const ordered: (Row | Map<string, Set<string>>)[] = [];
   for (const row of rows) {
@@ -22,6 +23,7 @@ function groupRows(rows: Row[], key: string): Row[] {
     for (const [field, value] of Object.entries(row)) {
       if (!value) continue;
       const values = fields.get(field) ?? new Set<string>();
+      if (single.has(field) && values.size) continue;
       fields.set(field, values.add(value));
     }
   }
@@ -41,7 +43,7 @@ export class NanopubList extends HTMLElement {
     'sort',
     'limit',
     'group-by-year',
-    'group-by',
+    'merge-by',
     'link-target',
   ];
 
@@ -117,8 +119,11 @@ export class NanopubList extends HTMLElement {
 
     if (ac.signal.aborted) return;
 
-    const groupBy = this.getAttribute('group-by');
-    if (groupBy) rows = groupRows(rows, groupBy);
+    const mergeBy = this.getAttribute('merge-by');
+    if (mergeBy) {
+      const single = new Set([titleField, dateField, linkField].filter((f): f is string => !!f));
+      rows = mergeRows(rows, mergeBy, single);
+    }
 
     if (dateField) {
       rows.sort((a, b) => {
