@@ -55,7 +55,7 @@ nanopub-list ul { list-style: none; }
 nanopub-list time { color: gray; }
 ```
 
-**Attributes:** `query-template`, `query` (SPARQL to run instead of a query template), `params` (JSON), `endpoint`, `title-field`, `date-field`, `link-field`, `sort` (`asc`/`desc`, default `desc`), `limit`, `group-by-year`, `link-target`.
+**Attributes:** `query-template`, `query` (SPARQL to run instead of a query template), `params` (JSON), `endpoint`, `title-field`, `date-field`, `link-field`, `sort` (`asc`/`desc`, default `desc`), `limit`, `group-by-year`, `merge-by` (field to merge rows on, e.g. `np`, so each nanopub renders once with all its values; title, date and link fields keep the first value), `link-target`.
 
 ### `<nanopub-table>`
 
