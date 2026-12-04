@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.6.0](https://github.com/Nanopublication/nanopub-elements/compare/v0.5.0...v0.6.0) (2026-12-03)
+
+
+### Features
+
+* **list:** support plain SPARQL queries ([#76](https://github.com/Nanopublication/nanopub-elements/issues/76)) ([97c28d7](https://github.com/Nanopublication/nanopub-elements/commit/97c28d7ad857a38814f004bf11327e9775b68b47)), closes [#49](https://github.com/Nanopublication/nanopub-elements/issues/49)
+
+
+### Bug Fixes
+
+* **item:** pick the main resource of the assertion ([#71](https://github.com/Nanopublication/nanopub-elements/issues/71)) ([3fd163b](https://github.com/Nanopublication/nanopub-elements/commit/3fd163b897a9f6b36fe7943e6d3af0a246bb329c)), closes [#64](https://github.com/Nanopublication/nanopub-elements/issues/64)
+
 ## [0.5.0](https://github.com/Nanopublication/nanopub-elements/compare/v0.4.0...v0.5.0) (2026-10-20)
 
 
