@@ -290,7 +290,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@nanopub/nanopub-elements@workspace:."
   dependencies:
-    "@nanopub/nanopub-js": "npm:^0.7.0"
+    "@nanopub/nanopub-js": "npm:^0.8.0"
     "@types/jsdom": "npm:^30"
     "@types/n3": "npm:^1.26.1"
     "@vitest/coverage-v8": "npm:^5.0.0"
@@ -303,14 +303,14 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@nanopub/nanopub-js@npm:^0.7.0":
-  version: 0.7.1
-  resolution: "@nanopub/nanopub-js@npm:0.7.1"
+"@nanopub/nanopub-js@npm:^0.8.0":
+  version: 0.8.0
+  resolution: "@nanopub/nanopub-js@npm:0.8.0"
   dependencies:
     "@rdfjs/types": "npm:^2.0.1"
     "@traqula/parser-sparql-1-1": "npm:^1.2.1"
     n3: "npm:^2.0.0"
-  checksum: 10c0/a1a66cd085690824fcc5b4895a8909efb5df36296691df639eb14d628840472243cae7ff654b506c87274d3de98b60e8e5221a057692714f3ce61487238763d2
+  checksum: 10c0/b84a231b8bac5ad2920a30c8e67e61abf28dfc0f88c17c1dd7967d1f8ff872eecae1a5eed8ff3567f85f7ad35b19714f3e8d57c3f79378f603aedf2f58120449
   languageName: node
   linkType: hard
 
